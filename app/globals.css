@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #faf9f7;
+  --foreground: #1a1a1a;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --card: #ffffff;
+  --border: #e5e7eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f0f0f;
+    --foreground: #f5f5f5;
+    --muted: #9ca3af;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --card: #1a1a1a;
+    --border: #374151;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Article markdown styling */
+.prose {
+  @apply max-w-none;
+}
+.prose h1 {
+  @apply text-2xl font-semibold mt-8 mb-4;
+}
+.prose h2 {
+  @apply text-xl font-semibold mt-6 mb-3;
+}
+.prose h3 {
+  @apply text-lg font-medium mt-4 mb-2;
+}
+.prose p {
+  @apply my-3 leading-relaxed;
+}
+.prose ul {
+  @apply list-disc pl-6 my-3 space-y-1;
+}
+.prose ol {
+  @apply list-decimal pl-6 my-3 space-y-1;
+}
+.prose blockquote {
+  @apply border-l-4 border-[var(--accent)] pl-4 italic my-4 text-[var(--muted)];
+}
+.prose code {
+  @apply bg-[var(--border)] px-1.5 py-0.5 rounded text-sm;
+}
+.prose pre {
+  @apply bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 overflow-x-auto my-4;
+}
+.prose a {
+  @apply text-[var(--accent)] underline hover:no-underline;
+}
